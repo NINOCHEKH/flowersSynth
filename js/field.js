@@ -285,13 +285,14 @@ function drawField(now) {
     c.arc(X(n.x), Y(n.y), (n.c === "g" ? 2.6 : 1.8) * d, 0, TAU);
     c.fill();
   }
-  for (const n of notes)
-    if (n.tag) {
-      const x = X(n.x),
-        y = Y(n.y) - 14 * d,
-        w = tagW(c, n.tag, d);
-      tag(c, n.tag, clamp(x - w / 2, 0, W - w), y, d);
-    }
+  // подписываем только последние аккорды, чтобы теги не наслаивались; у старых остаётся точка
+  const tagged = notes.filter((n) => n.tag).slice(G.narrow ? -3 : -5);
+  for (const n of tagged) {
+    const x = X(n.x),
+      y = Y(n.y) - 14 * d,
+      w = tagW(c, n.tag, d);
+    tag(c, n.tag, clamp(x - w / 2, 0, W - w), y, d);
+  }
   const mk = CHN.map((ch) => ({ ch, v: V[ch.id], y: Y(V[ch.id]) })).sort((a, b) => a.y - b.y);
   let ly = -1e9;
   for (const m of mk) {

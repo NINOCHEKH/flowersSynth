@@ -343,7 +343,7 @@ function drawRec(M) {
   c.fillStyle = "#fff";
   c.font = `700 30px ${FF}`;
   c.textAlign = "left";
-  c.fillText("CURVES", 64, 84);
+  c.fillText("FLOWERSynth", 64, 84);
   c.textAlign = "right";
   c.fillStyle = "rgba(255,255,255,.6)";
   c.fillText(`${fmt(curX * tot)} / ${fmt(tot)}`, S - 64, 84);
@@ -414,7 +414,7 @@ $("recb").onclick = () => (rec ? stopRec(true) : startRec());
 $("dlb").onclick = async () => {
   if (!recBlob) return;
   const ext = MT.includes("mp4") ? "mp4" : "webm",
-    name = `cvet-tvoej-muzyki.${ext}`;
+    name = `flowersynth-cvet-muzyki.${ext}`;
   /* на GitHub Pages и в обычном браузере — простая загрузка; внутри claude.ai — через возможность downloads */
   if (!downloads) {
     const a = document.createElement("a");
