@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="CURVES — самоиграющий синтезатор: кривые управляют голосами, композиция с переходами, лупер и видео «цвет твоей музыки»."
+    />
+    <title>CURVES — синтезатор</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <section class="field" id="field">
+      <canvas id="bc"></canvas>
+      <div class="dots"></div>
+      <div class="noise"></div>
+      <canvas id="fc" aria-label="Поле кривых"></canvas>
+      <button class="glass go" id="go">▶ Запустить</button>
+    </section>
+    <main class="deck">
+      <div class="tiles" id="tiles" aria-label="Категории голосов"></div>
+      <aside class="ctrl">
+        <div class="ax">
+          <svg viewBox="0 0 44 44" fill="none" stroke="#fff" stroke-width="1.5">
+            <path d="M22 4v36M4 22h36M22 4l-3 4M22 4l3 4M40 22l-4-3M40 22l-4 3" /></svg
+          ><span>вверх — сила голоса,<br />вправо — время</span>
+        </div>
+        <label class="sl" id="slb"
+          ><h3>Темп <output id="bo">92 BPM</output></h3>
+          <div class="box"></div>
+          <div class="fill"></div>
+          <input type="range" id="bpm" min="70" max="140" value="92" aria-label="Темп"
+        /></label>
+        <label class="sl" id="slc"
+          ><h3>Случайность <output id="co">35%</output></h3>
+          <div class="box"></div>
+          <div class="fill"></div>
+          <input type="range" id="chaos" min="0" max="100" value="35" aria-label="Случайность"
+        /></label>
+        <div>
+          <h3>Набор кривых</h3>
+          <div class="pre" id="pre">
+            <button class="glass sm" data-p="rnd" aria-pressed="false">Жребий</button
+            ><button class="glass sm" data-p="arka" aria-pressed="false">Арка</button
+            ><button class="glass sm" data-p="volna" aria-pressed="false">Волна</button
+            ><button class="glass sm" data-p="pulse" aria-pressed="false">Пульс</button
+            ><button class="glass sm" data-p="shtil" aria-pressed="false">Штиль</button>
+          </div>
+        </div>
+      </aside>
+      <div class="seg views" id="views" role="tablist" aria-label="Что показать">
+        <button data-v="mood" aria-pressed="true">Цвет музыки</button
+        ><button data-v="loop" aria-pressed="false">Лупер</button
+        ><button data-v="tl" aria-pressed="false">Хронология</button>
+      </div>
+      <section class="view mood" id="view-mood">
+        <h3>Цвет твоей музыки</h3>
+        <div
+          class="disc"
+          id="disc"
+          tabindex="0"
+          role="img"
+          aria-label="Цвет твоей музыки — объёмный шар: тяни в любую сторону, чтобы повернуть; стрелки тоже крутят"
+        >
+          <canvas id="mood"></canvas>
+          <div class="dots"></div>
+        </div>
+        <div class="mw" id="mw">глубокая</div>
+        <div class="hex" id="hexv">#2A3FD1</div>
+        <div class="rec">
+          <button class="glass" id="recb">● Записать видео</button
+          ><button class="glass pri" id="dlb" hidden>Скачать видео</button>
+        </div>
+        <p class="rs" id="rs"></p>
+        <video id="pv" hidden controls playsinline></video>
+      </section>
+      <section class="view" id="view-loop" hidden>
+        <div class="lring">
+          <canvas id="lc"></canvas>
+          <div class="lcen"><b id="lstate">Лупер</b><span id="lsub">нажми петлю, чтобы записать</span></div>
+        </div>
+        <div class="slots" id="slots"></div>
+        <div class="lrow">
+          <span class="lab">Длина петли</span>
+          <div class="seg sm" id="llen">
+            <button data-v="1" aria-pressed="false">1 такт</button
+            ><button data-v="2" aria-pressed="true">2 такта</button
+            ><button data-v="4" aria-pressed="false">4 такта</button>
+          </div>
+        </div>
+        <div class="lrow">
+          <span class="lab">Звук</span>
+          <div class="seg sm" id="linst">
+            <button data-v="bell" aria-pressed="true">Колокол</button
+            ><button data-v="bass" aria-pressed="false">Бас</button
+            ><button data-v="drum" aria-pressed="false">Удар</button>
+          </div>
+        </div>
+        <div class="pads" id="pads"></div>
+      </section>
+      <aside class="side">
+        <div>
+          <h3>Сейчас</h3>
+          <div class="now" id="nsec">Начало</div>
+          <div class="mono" id="ntime">0:00 / 1:44 · Dm7</div>
+          <button class="glass" id="pb">▶ Играть</button>
+        </div>
+        <div>
+          <h3>Мотив части</h3>
+          <canvas id="mc"></canvas>
+        </div>
+        <div>
+          <h3>Случайность</h3>
+          <canvas id="cc"></canvas>
+        </div>
+      </aside>
+      <section class="view" id="view-tl" hidden>
+        <div class="tl">
+          <div class="tll" id="tll"></div>
+          <div class="tlc">
+            <canvas id="tc" aria-label="Хронология: клик — перейти"></canvas>
+            <div class="ph" id="ph"></div>
+          </div>
+          <div class="tlr" id="tlr"></div>
+          <div class="scrub">
+            <span>0:00</span>
+            <div class="trk" id="trk" role="slider" aria-label="Позиция в композиции" tabindex="0">
+              <i id="knob"></i><b id="tip">0:00</b>
+            </div>
+            <span id="tend">1:44</span>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script src="js/config.js" defer></script>
+    <script src="js/curves.js" defer></script>
+    <script src="js/audio.js" defer></script>
+    <script src="js/looper.js" defer></script>
+    <script src="js/field.js" defer></script>
+    <script src="js/ball.js" defer></script>
+    <script src="js/ui.js" defer></script>
+  </body>
+</html>
