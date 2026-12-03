@@ -10,7 +10,7 @@
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="favicon-64.png" type="image/png" sizes="64x64" />
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />
-    <title>FLOWERSynth — синтезатор</title>
+    <title>FLOWERSynth</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -32,33 +32,58 @@
       <aside class="ctrl">
         <div class="ax">
           <svg viewBox="0 0 44 44" fill="none" stroke="#fff" stroke-width="1.5">
-            <path d="M22 4v36M4 22h36M22 4l-3 4M22 4l3 4M40 22l-4-3M40 22l-4 3" /></svg
+            <path
+              d="M22 4v36M4 22h36M22 4l-3 4M22 4l3 4M40 22l-4-3M40 22l-4 3"
+            /></svg
           ><span>вверх — сила голоса,<br />вправо — время</span>
         </div>
         <label class="sl" id="slb"
           ><h3>Темп <output id="bo">92 BPM</output></h3>
           <div class="box"></div>
           <div class="fill"></div>
-          <input type="range" id="bpm" min="70" max="140" value="92" aria-label="Темп"
+          <input
+            type="range"
+            id="bpm"
+            min="70"
+            max="140"
+            value="92"
+            aria-label="Темп"
         /></label>
         <label class="sl" id="slc"
           ><h3>Случайность <output id="co">35%</output></h3>
           <div class="box"></div>
           <div class="fill"></div>
-          <input type="range" id="chaos" min="0" max="100" value="35" aria-label="Случайность"
+          <input
+            type="range"
+            id="chaos"
+            min="0"
+            max="100"
+            value="35"
+            aria-label="Случайность"
         /></label>
         <div>
           <h3>Набор кривых</h3>
           <div class="pre" id="pre">
-            <button class="glass sm" data-p="rnd" aria-pressed="false">Жребий</button
-            ><button class="glass sm" data-p="arka" aria-pressed="false">Арка</button
-            ><button class="glass sm" data-p="volna" aria-pressed="false">Волна</button
-            ><button class="glass sm" data-p="pulse" aria-pressed="false">Пульс</button
-            ><button class="glass sm" data-p="shtil" aria-pressed="false">Штиль</button>
+            <button class="glass sm" data-p="rnd" aria-pressed="false">
+              Жребий</button
+            ><button class="glass sm" data-p="arka" aria-pressed="false">
+              Арка</button
+            ><button class="glass sm" data-p="volna" aria-pressed="false">
+              Волна</button
+            ><button class="glass sm" data-p="pulse" aria-pressed="false">
+              Пульс</button
+            ><button class="glass sm" data-p="shtil" aria-pressed="false">
+              Штиль
+            </button>
           </div>
         </div>
       </aside>
-      <div class="seg views" id="views" role="tablist" aria-label="Что показать">
+      <div
+        class="seg views"
+        id="views"
+        role="tablist"
+        aria-label="Что показать"
+      >
         <button data-v="mood" aria-pressed="true">Цвет музыки</button
         ><button data-v="loop" aria-pressed="false">Лупер</button
         ><button data-v="tl" aria-pressed="false">Хронология</button>
@@ -87,7 +112,10 @@
       <section class="view" id="view-loop" hidden>
         <div class="lring">
           <canvas id="lc"></canvas>
-          <div class="lcen"><b id="lstate">Лупер</b><span id="lsub">нажми петлю, чтобы записать</span></div>
+          <div class="lcen">
+            <b id="lstate">Лупер</b
+            ><span id="lsub">нажми петлю, чтобы записать</span>
+          </div>
         </div>
         <div class="slots" id="slots"></div>
         <div class="lrow">
@@ -134,7 +162,13 @@
           <div class="tlr" id="tlr"></div>
           <div class="scrub">
             <span>0:00</span>
-            <div class="trk" id="trk" role="slider" aria-label="Позиция в композиции" tabindex="0">
+            <div
+              class="trk"
+              id="trk"
+              role="slider"
+              aria-label="Позиция в композиции"
+              tabindex="0"
+            >
               <i id="knob"></i><b id="tip">0:00</b>
             </div>
             <span id="tend">1:44</span>
